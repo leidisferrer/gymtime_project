@@ -1,7 +1,7 @@
 "use client";
 
 import Sidebar from "../../components/Sidebar";
-
+import { useState } from "react";
 import {
   FaUsers,
   FaUserCheck,
@@ -11,7 +11,39 @@ import {
 } from "react-icons/fa";
 
 export default function Socios() {
+   const [openForm, setOpenForm] = useState(false);
 
+const [nuevoSocio, setNuevoSocio] = useState({
+  nombre: "",
+  email: "",
+  telefono: "",
+  plan: "Basic",
+  estado: "Activo",
+  ultimaAsistencia: "",
+});
+
+const guardarSocio = async (
+  e: React.FormEvent
+) => {
+
+  e.preventDefault();
+
+  console.log(nuevoSocio);
+
+  alert("Socio registrado");
+
+  setOpenForm(false);
+
+  setNuevoSocio({
+    nombre: "",
+    email: "",
+    telefono: "",
+    plan: "Basic",
+    estado: "Activo",
+    ultimaAsistencia: "",
+  });
+
+};
   return (
 
     <main className="min-h-screen bg-zinc-950 text-white flex">
@@ -38,19 +70,20 @@ export default function Socios() {
           </div>
 
           <button
-            className="
-              bg-green-500
-              text-black
-              px-6
-              py-3
-              rounded-2xl
-              font-bold
-              hover:scale-105
-              transition
-            "
-          >
-            Nuevo Socio
-          </button>
+         onClick={() => setOpenForm(true)}
+         className="
+         bg-green-500
+         text-black
+         px-6
+         py-3
+         rounded-2xl
+         font-bold
+         hover:scale-105
+         transition
+         "
+        >
+          Nuevo Socio
+        </button>
 
         </div>
 
@@ -444,6 +477,147 @@ export default function Socios() {
         </div>
 
       </section>
+   
+       {openForm && (
+  <>
+    <div
+      className="fixed inset-0 bg-black/60 z-40"
+      onClick={() => setOpenForm(false)}
+    />
+
+    <div
+      className="
+        fixed
+        top-0
+        right-0
+        h-full
+        w-[500px]
+        bg-zinc-900
+        border-l
+        border-zinc-800
+        z-50
+        p-8
+        overflow-y-auto
+      "
+    >
+      <div className="flex justify-between items-center mb-8">
+
+        <h2 className="text-3xl font-bold">
+          Nuevo Socio
+        </h2>
+
+        <button
+          onClick={() => setOpenForm(false)}
+          className="text-3xl text-zinc-400 hover:text-white"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form
+        onSubmit={guardarSocio}
+        className="space-y-5"
+      >
+
+        <input
+          type="text"
+          placeholder="Nombre"
+          value={nuevoSocio.nombre}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              nombre: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <input
+          type="email"
+          placeholder="Correo"
+          value={nuevoSocio.email}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              email: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <input
+          type="text"
+          placeholder="Teléfono"
+          value={nuevoSocio.telefono}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              telefono: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <select
+          value={nuevoSocio.plan}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              plan: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        >
+          <option>Basic</option>
+          <option>Premium</option>
+          <option>VIP</option>
+        </select>
+
+        <select
+          value={nuevoSocio.estado}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              estado: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        >
+          <option>Activo</option>
+          <option>Inactivo</option>
+        </select>
+
+        <input
+          type="date"
+          value={nuevoSocio.ultimaAsistencia}
+          onChange={(e) =>
+            setNuevoSocio({
+              ...nuevoSocio,
+              ultimaAsistencia: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <button
+          type="submit"
+          className="
+            w-full
+            bg-green-500
+            text-black
+            py-4
+            rounded-xl
+            font-bold
+          "
+        >
+          Guardar Socio
+        </button>
+
+      </form>
+    </div>
+  </>
+)}
 
     </main>
 
