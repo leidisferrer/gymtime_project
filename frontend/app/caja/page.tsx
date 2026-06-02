@@ -1,7 +1,7 @@
 "use client";
 
 import Sidebar from "../../components/Sidebar";
-
+import { useState } from "react";
 import {
   FaCashRegister,
   FaArrowUp,
@@ -10,7 +10,13 @@ import {
 } from "react-icons/fa";
 
 export default function Caja() {
+  const [openCaja, setOpenCaja] = useState(false);
 
+ const [caja, setCaja] = useState({
+  montoInicial: "",
+  responsable: "",
+  observaciones: "",
+  });
   return (
 
     <main className="min-h-screen bg-zinc-950 text-white flex">
@@ -89,7 +95,8 @@ export default function Caja() {
           </div>
 
           <button
-            className="
+             onClick={() => setOpenCaja(true)}
+              className="
               bg-green-500
               text-black
               px-6
@@ -98,7 +105,7 @@ export default function Caja() {
               font-bold
               hover:scale-105
               transition
-            "
+              "
           >
             Abrir Caja
           </button>
@@ -321,7 +328,117 @@ export default function Caja() {
         </div>
 
       </section>
+      {openCaja && (
+  <>
+    <div
+      className="fixed inset-0 bg-black/60 z-40"
+      onClick={() => setOpenCaja(false)}
+    />
 
+    <div
+      className="
+        fixed
+        top-0
+        right-0
+        h-full
+        w-[500px]
+        bg-zinc-900
+        border-l
+        border-zinc-800
+        z-50
+        p-8
+        overflow-y-auto
+      "
+    >
+      <div className="flex justify-between items-center mb-8">
+
+        <h2 className="text-3xl font-bold">
+          Apertura de Caja
+        </h2>
+
+        <button
+          onClick={() => setOpenCaja(false)}
+          className="text-3xl text-zinc-400 hover:text-white"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          console.log(caja);
+          alert("Caja abierta correctamente");
+          setOpenCaja(false);
+        }}
+        className="space-y-5"
+      >
+
+        <input
+          type="number"
+          placeholder="Monto Inicial"
+          value={caja.montoInicial}
+          onChange={(e) =>
+            setCaja({
+              ...caja,
+              montoInicial: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <input
+          type="text"
+          placeholder="Responsable"
+          value={caja.responsable}
+          onChange={(e) =>
+            setCaja({
+              ...caja,
+              responsable: e.target.value,
+            })
+          }
+          className="w-full bg-zinc-800 p-4 rounded-xl"
+        />
+
+        <textarea
+          placeholder="Observaciones"
+          rows={4}
+          value={caja.observaciones}
+          onChange={(e) =>
+            setCaja({
+              ...caja,
+              observaciones: e.target.value,
+            })
+          }
+          className="
+            w-full
+            bg-zinc-800
+            p-4
+            rounded-xl
+            resize-none
+          "
+        />
+
+        <button
+          type="submit"
+          className="
+            w-full
+            bg-green-500
+            text-black
+            py-4
+            rounded-xl
+            font-bold
+          "
+        >
+          Confirmar Apertura
+        </button>
+
+      </form>
+
+    </div>
+  </>
+)}
     </main>
 
   );
